@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: white;
+            margin: 0;
+            padding: 20px;
+        }
+        . container {
+            text-align:  center;
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 {
+            font-size: clamp(22px, 6vw, 28px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+        . form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        input {
+            padding:  12px 15px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius:  8px;
+            width: 100%;
+            max-width: 200px;
+            text-align: center;
+            -webkit-appearance: none;
+        }
+        input:focus {
+            outline: none;
+            border-color: #333;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 200px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button: active {
+            background: #555;
+        }
+        .sonuc {
+            font-size: clamp(26px, 8vw, 34px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="soru">
+        <h1>2 + 2 = ? </h1>
+        <div class="form">
+            <input type="text" id="cevap" inputmode="numeric" autofocus>
+            <button id="btn">Gönder</button>
+        </div>
+    </div>
+
+    <div class="container" id="basari" style="display: none;">
+        <p class="sonuc">Aferin!  🎉</p>
+    </div>
+
+    <script>
+        var k = 'NA==';
+        
+        function coz(s) {
+            return atob(s);
+        }
+        
+        function kontrol() {
+            var girdi = document.getElementById('cevap').value.trim();
+            var dogru = coz(k);
+            
+            if (girdi === dogru) {
+                document. getElementById('soru').style.display = 'none';
+                document.getElementById('basari').style.display = 'block';
+            }
+        }
+        
+        document.getElementById('btn').addEventListener('click', kontrol);
+        
+        document.getElementById('cevap').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                kontrol();
+            }
+        });
+    </script>
+</body>
+</html>
